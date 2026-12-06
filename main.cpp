@@ -1,4 +1,5 @@
 #include "BoardGame_Framework.h"
+#include "Numerical_game.h"
 #include "memory_game.h"
 #include <iostream>
 
@@ -10,6 +11,13 @@ void play_memoryGame () {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_numerical(){
+    auto board= std::make_shared<NumericalBoard>();
+
+    
+}
+
 
 int main() {
     while (true) {
@@ -33,6 +41,9 @@ int main() {
         case 1:
             play_memoryGame();
             break;
+        case 2:
+            play_numerical();
+            break;    
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;

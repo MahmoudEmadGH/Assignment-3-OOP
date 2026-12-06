@@ -112,11 +112,11 @@ const set <int>&NumericalBoard::get_available_even() const{
                 
 }
 
-NumericalCosoleUI::NumericalCosoleUI() : ConsoleUI<int>(3)
+NumericalConsoleUI::NumericalConsoleUI() : ConsoleUI<int>(3)
 {
 }
 
-array<shared_ptr<Player<int>>, 2> NumericalCosoleUI::setup_players()
+array<shared_ptr<Player<int>>, 2> NumericalConsoleUI::setup_players()
 {
     auto create_player = [this](const string &label, int symbol) -> shared_ptr<Player<int>>
     {
@@ -138,7 +138,7 @@ array<shared_ptr<Player<int>>, 2> NumericalCosoleUI::setup_players()
         create_player("Player 2", 2)};
 }
 
-optional<Move<int>> NumericalCosoleUI::get_human_move(const Player<int> &player)
+optional<Move<int>> NumericalConsoleUI::get_human_move(const Player<int> &player)
 {
     int x, y, value;
     cout << "\n"
