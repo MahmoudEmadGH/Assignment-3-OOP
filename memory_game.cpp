@@ -70,7 +70,7 @@ std::vector<std::vector<char>>MemoryBoard::get_display_matrix()const {
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
 			if (display[i][j] != BLANK) {
-				display[i][j] = '*';
+				display[i][j] = '0';
 			}
 		}
 	}
