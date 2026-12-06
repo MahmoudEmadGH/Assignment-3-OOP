@@ -6,8 +6,6 @@
 #include <memory>
 #include <optional>
 #include <array>
-using namespace std;
-using namespace bgf;
 
 class NumericalBoard:public bgf::Board<int>
 {
@@ -17,7 +15,7 @@ class NumericalBoard:public bgf::Board<int>
     std::set<int>available_even{2,4,6,8};
     bool is_line_15(int a,int b,int c )const;
     bool is_odd_turn() const;
-    
+
 
     public:
     NumericalBoard();
@@ -32,11 +30,11 @@ class NumericalBoard:public bgf::Board<int>
     
 };
 
-class NumericalCosoleUI : public ConsoleUI<int>
+class NumericalConsoleUI : public bgf::ConsoleUI<int>
 {
 public:
-    NumericalCosoleUI();
+    NumericalConsoleUI();
 
-    array<shared_ptr<Player<int>>, 2> setup_players() override;
-    optional<Move<int>> get_human_move(const Player<int> &player) override;
+    std::array<std::shared_ptr<bgf::Player<int>>, 2> setup_players() override;
+    std::optional<bgf::Move<int>> get_human_move(const bgf::Player<int> &player) override;
 };
