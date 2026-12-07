@@ -3,26 +3,27 @@
 #include "BoardGame_Framework.h" 
 
 #include <vector>
+using namespace std;
+using namespace bgf;
 
-class MemoryBoard : public bgf::Board<char> {
+class MemoryBoard : public Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
 public:
     MemoryBoard();
 
-    bool update_board(const bgf::Move<char>& move) override;
-    bool undo_move(const bgf::Move<char>& move) override;
-    bool is_win(const bgf::Player<char>& player) const override;
-    bool is_draw(const bgf::Player<char>& player) const override;
-    std::vector<std::vector<char>> get_display_matrix() const;
-    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    bool update_board(const Move<char>& move) override;
+    bool is_win(const Player<char>& player) const override;
+    bool is_draw(const Player<char>& player) const override;
+    vector<vector<char>> get_display_matrix() const;
+    vector<Move<char>> get_valid_moves(char symbol) const override;
 };
 
-class MemoryConsoleUI : public bgf::ConsoleUI<char> {
+class MemoryConsoleUI : public ConsoleUI<char> {
 public:
     MemoryConsoleUI();
 
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+    array<shared_ptr<Player<char>>, 2> setup_players() override;
+    optional<Move<char>> get_human_move(const Player<char>& player) override;
 };

@@ -1,11 +1,12 @@
 #include "memory_game.h"
 
+//----------------------MemoryBoard----------------------
 
 MemoryBoard::MemoryBoard()
-    : bgf::Board<char>(3, 3, BLANK) {
+    : Board<char>(3, 3, BLANK) {
 }
 
-bool MemoryBoard::update_board(const bgf::Move<char>& move) {
+bool MemoryBoard::update_board(const Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
@@ -19,20 +20,8 @@ bool MemoryBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool MemoryBoard::undo_move(const bgf::Move<char>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
-        return false;
-    }
-
-    board[x][y] = BLANK;
-    --n_moves;
-    return true;
-}
-
-bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
+bool MemoryBoard::is_win(const Player<char>& player) const {
     char s = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
@@ -46,13 +35,13 @@ bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
         (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
+bool MemoryBoard::is_draw(const Player<char>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
 
-std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
-    std::vector<bgf::Move<char>> moves;
+vector<Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
+    vector<Move<char>> moves;
     moves.reserve(9 - n_moves);
 
     for (int i = 0; i < rows; ++i) {
@@ -65,7 +54,7 @@ std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-std::vector<std::vector<char>>MemoryBoard::get_display_matrix()const {
+vector<vector<char>>MemoryBoard::get_display_matrix()const {
 	auto display = board;
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
@@ -77,30 +66,30 @@ std::vector<std::vector<char>>MemoryBoard::get_display_matrix()const {
 	return display;
 }
 
+//-----------------------MemoryConsoleUI-------------------------
+
 MemoryConsoleUI::MemoryConsoleUI()
-    : bgf::ConsoleUI<char>(3) {
+    : ConsoleUI<char>(3) {
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
-        std::string name = prompt_player_name(label);
+array<shared_ptr<Player<char>>, 2> MemoryConsoleUI::setup_players() {
+    auto create_player = [this](const string& label, char symbol) -> shared_ptr<Player<char>> {
+        string name = prompt_player_name(label);
         int type;
-        std::cout<<"Choose Player "<<symbol<<" type:\n1. Human\n2. Random Computer \n> ";
-        while (!(std::cin >> type) || type < 1 || type > 2) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid choice. Enter 1, 2: ";
+        cout<<"Choose Player "<<symbol<<" type:\n1. Human\n2. Random Computer \n> ";
+        while (!(cin >> type) || type < 1 || type > 2) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid choice. Enter 1, 2: ";
         }
         switch (type) {
         case 1:
-        bgf::PlayerType::HUMAN;
+        PlayerType::HUMAN;
         default:
-        return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
-        break;
+        return make_shared<Player<char>>(name, symbol, PlayerType::HUMAN);
         case 2:
-        bgf::PlayerType::RANDOM;
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-            break;
+        PlayerType::RANDOM;
+            return make_shared<RandomPlayer<char>>(name, symbol);
         }
         };
 
@@ -110,16 +99,16 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players
     };
 }
 
-std::optional<bgf::Move<char>> MemoryConsoleUI::get_human_move(const bgf::Player<char>& player) {
+optional<Move<char>> MemoryConsoleUI::get_human_move(const Player<char>& player) {
     int x, y;
-    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
+    cout << "\n" << player.get_name() << " (" << player.get_symbol()
         << "), enter x and y (0 to 2): ";
 
-    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+    while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Please enter two numbers between 0 and 2: ";
     }
 
-    return bgf::Move<char>(x, y, player.get_symbol());
+    return Move<char>(x, y, player.get_symbol());
 }
