@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Numerical_game.h"
 #include "memory_game.h"
+#include "misere_game.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -22,6 +23,15 @@ void play_NumericalGame()
     game.run();
 }
 
+void play_MisereGame(){
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -31,6 +41,7 @@ int main()
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
                   << "2. Numerical Tic-tac-toe (3x3)\n"
+                  << "3. Misere tic-tac-toe (3X3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -53,6 +64,9 @@ int main()
         case 2:
             play_NumericalGame();
             break;
+        case 3:
+            play_MisereGame();
+            break;            
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
