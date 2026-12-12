@@ -3,6 +3,7 @@
 #include "memory_game.h"
 #include "misere_game.h"
 #include "FourByFour_game.h"
+#include "diamond_game.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -40,6 +41,15 @@ void play_FourByFourGame()
     GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_DiamondGame(){
+    auto ui = std::make_shared<DiamondUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();   
+}
+
 int main()
 {
     while (true)
@@ -50,7 +60,8 @@ int main()
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
                   << "2. Numerical Tic-Tac-Toe (3x3)\n"
                   << "3. Misere Tic-Tac-Toe (3X3)\n"
-                  << "4. 4 x 4 Tic-Tac-Toe\n"
+                  << "4. Diamond Tic-Tac-Toe (5X5)\n"
+                  << "5. 4 x 4 Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -75,10 +86,13 @@ int main()
             break;
         case 3:
             play_MisereGame();
-            break;   
+            break;  
         case 4:
-            play_FourByFourGame();
-            break;         
+            play_DiamondGame(); 
+            break;   
+        case 5:
+            play_FourByFourGame(); 
+            break;      
         default:
             cout << "Invalid choice. Try again.\n";
             break;
