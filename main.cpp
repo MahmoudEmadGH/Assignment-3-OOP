@@ -2,54 +2,63 @@
 #include "Numerical_game.h"
 #include "memory_game.h"
 #include "misere_game.h"
+#include "FourByFour_game.h"
 #include <iostream>
 
 void play_memoryGame()
 {
-    auto ui = std::make_shared<MemoryConsoleUI>();
-    auto board = std::make_shared<MemoryBoard>();
+    auto ui = make_shared<MemoryConsoleUI>();
+    auto board = make_shared<MemoryBoard>();
     auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
+    GameEngine<char> game(board, players, ui);
     game.run();
 }
 void play_NumericalGame()
 {
-    auto ui = std::make_shared<NumericalConsoleUI>();
-    auto board = std::make_shared<NumericalBoard>();
+    auto ui = make_shared<NumericalConsoleUI>();
+    auto board = make_shared<NumericalBoard>();
     auto players = ui->setup_players();
 
-    bgf::GameEngine<int> game(board, players, ui);
+    GameEngine<int> game(board, players, ui);
     game.run();
 }
 
 void play_MisereGame(){
-    auto ui = std::make_shared<MisereConsoleUI>();
-    auto board = std::make_shared<MisereBoard>();
+    auto ui = make_shared<MisereConsoleUI>();
+    auto board = make_shared<MisereBoard>();
     auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui);
+    GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_FourByFourGame()
+{
+    auto ui = make_shared<FourbyFourConsoleUI>();
+    auto board = make_shared<FourbyFourBoard>();
+    auto players = ui->setup_players();
 
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main()
 {
     while (true)
     {
-        std::cout << "\n==============================\n"
+        cout << "\n==============================\n"
                   << "      Board Games Menu\n"
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
-                  << "2. Numerical Tic-tac-toe (3x3)\n"
-                  << "3. Misere tic-tac-toe (3X3)\n"
+                  << "2. Numerical Tic-Tac-Toe (3x3)\n"
+                  << "3. Misere Tic-Tac-Toe (3X3)\n"
+                  << "4. 4 x 4 Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
         int choice;
-        if (!(std::cin >> choice))
+        if (!(cin >> choice))
         {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             continue;
         }
 
@@ -66,9 +75,12 @@ int main()
             break;
         case 3:
             play_MisereGame();
-            break;            
+            break;   
+        case 4:
+            play_FourByFourGame();
+            break;         
         default:
-            std::cout << "Invalid choice. Try again.\n";
+            cout << "Invalid choice. Try again.\n";
             break;
         }
     }
