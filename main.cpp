@@ -4,6 +4,7 @@
 #include "misere_game.h"
 #include "FourByFour_game.h"
 #include "diamond_game.h"
+#include "infinity_game.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -50,6 +51,15 @@ void play_DiamondGame(){
     game.run();   
 }
 
+void play_InfinityGame(){
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();   
+}
+
 int main()
 {
     while (true)
@@ -62,6 +72,7 @@ int main()
                   << "3. Misere Tic-Tac-Toe (3X3)\n"
                   << "4. Diamond Tic-Tac-Toe (5X5)\n"
                   << "5. 4 x 4 Tic-Tac-Toe\n"
+                  << "6. Memory Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -92,7 +103,10 @@ int main()
             break;   
         case 5:
             play_FourByFourGame(); 
-            break;      
+            break; 
+        case 6:
+            play_InfinityGame(); 
+            break;    
         default:
             cout << "Invalid choice. Try again.\n";
             break;
