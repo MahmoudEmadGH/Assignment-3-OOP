@@ -8,6 +8,7 @@
 #include "infinity_game.h"
 #include "Pyramid_game.h"
 #include "SUS_Game.h"
+#include "Four-in-a-row.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -91,6 +92,14 @@ void play_sus() {
     game.run();
 }
 
+void play_four_in_a_row() {
+    auto ui = make_shared<Four_in_a_row_UI>();
+    auto board = make_shared<Four_in_a_row_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main()
 {
     while (true)
@@ -106,7 +115,8 @@ int main()
              << "6. Infinity Tic-Tac-Toe (3x3)\n"
              << "7. 5 x 5 Tic-Tac-Toe\n"
              << "8. Pyramid Tic-Tac-Toe \n"
-             << "9.SUS Game(3x3)\n"
+             << "9. SUS Game(3x3)\n"
+             <<"10. Four in a row Game"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -150,6 +160,9 @@ int main()
         case 9:
             play_sus();
             break;
+        case 10:
+            play_four_in_a_row();
+            break; 
 
         default:
             cout << "Invalid choice. Try again.\n";
