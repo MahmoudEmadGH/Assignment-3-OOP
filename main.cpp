@@ -7,6 +7,7 @@
 #include "diamond_game.h"
 #include "infinity_game.h"
 #include "Pyramid_game.h"
+#include "SUS_Game.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -80,6 +81,15 @@ void play_PyramidGame(){
     bgf::GameEngine<char> game(board, players, ui);
     game.run();   
 }
+void play_sus() {
+    auto ui = make_shared<SUSconsoleUI>();
+    auto board = make_shared<SUSBoard>();
+    ui->attach_board(board);            // so the UI can print the scores
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main()
 {
@@ -96,6 +106,7 @@ int main()
              << "6. Infinity Tic-Tac-Toe (3x3)\n"
              << "7. 5 x 5 Tic-Tac-Toe\n"
              << "8. Pyramid Tic-Tac-Toe \n"
+             << "9.SUS Game(3x3)\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -136,6 +147,10 @@ int main()
         case 8:
             play_PyramidGame();
             break;
+        case 9:
+            play_sus();
+            break;
+
         default:
             cout << "Invalid choice. Try again.\n";
             break;
