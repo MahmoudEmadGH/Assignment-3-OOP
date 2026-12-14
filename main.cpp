@@ -3,6 +3,7 @@
 #include "memory_game.h"
 #include "misere_game.h"
 #include "FourByFour_game.h"
+#include "FiveByFive_game.h"
 #include "diamond_game.h"
 #include "infinity_game.h"
 #include <iostream>
@@ -25,7 +26,8 @@ void play_NumericalGame()
     game.run();
 }
 
-void play_MisereGame(){
+void play_MisereGame()
+{
     auto ui = make_shared<MisereConsoleUI>();
     auto board = make_shared<MisereBoard>();
     auto players = ui->setup_players();
@@ -42,22 +44,32 @@ void play_FourByFourGame()
     GameEngine<char> game(board, players, ui);
     game.run();
 }
-void play_DiamondGame(){
+void play_DiamondGame()
+{
     auto ui = std::make_shared<DiamondUI>();
     auto board = std::make_shared<DiamondBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
-    game.run();   
+    game.run();
 }
-
-void play_InfinityGame(){
+void play_InfinityGame()
+{
     auto ui = std::make_shared<InfinityConsoleUI>();
     auto board = std::make_shared<InfinityBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
-    game.run();   
+    game.run();
+}
+void play_FiveByFiveGame()
+{
+    auto ui = make_shared<FivebyFiveUI>();
+    auto board = make_shared<FivebyFiveBoard>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 int main()
@@ -65,16 +77,17 @@ int main()
     while (true)
     {
         cout << "\n==============================\n"
-                  << "      Board Games Menu\n"
-                  << "==============================\n"
-                  << "1. Memory Tic-Tac-Toe (3x3)\n"
-                  << "2. Numerical Tic-Tac-Toe (3x3)\n"
-                  << "3. Misere Tic-Tac-Toe (3X3)\n"
-                  << "4. Diamond Tic-Tac-Toe (5X5)\n"
-                  << "5. 4 x 4 Tic-Tac-Toe\n"
-                  << "6. Infinity Tic-Tac-Toe (3x3)\n"
-                  << "0. Exit\n"
-                  << "Choose a game: ";
+             << "      Board Games Menu\n"
+             << "==============================\n"
+             << "1. Memory Tic-Tac-Toe (3x3)\n"
+             << "2. Numerical Tic-Tac-Toe (3x3)\n"
+             << "3. Misere Tic-Tac-Toe (3X3)\n"
+             << "4. Diamond Tic-Tac-Toe (5X5)\n"
+             << "5. 4 x 4 Tic-Tac-Toe\n"
+             << "6. Infinity Tic-Tac-Toe (3x3)\n"
+             << "7. 5 x 5 Tic-Tac-Toe\n"
+             << "0. Exit\n"
+             << "Choose a game: ";
 
         int choice;
         if (!(cin >> choice))
@@ -97,16 +110,19 @@ int main()
             break;
         case 3:
             play_MisereGame();
-            break;  
+            break;
         case 4:
-            play_DiamondGame(); 
-            break;   
+            play_DiamondGame();
+            break;
         case 5:
-            play_FourByFourGame(); 
-            break; 
+            play_FourByFourGame();
+            break;
         case 6:
-            play_InfinityGame(); 
-            break;    
+            play_InfinityGame();
+            break;
+        case 7:
+            play_FiveByFiveGame();
+            break;
         default:
             cout << "Invalid choice. Try again.\n";
             break;
