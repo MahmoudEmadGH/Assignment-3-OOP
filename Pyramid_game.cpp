@@ -39,15 +39,16 @@ bool PyramidBoard::undo_move(const Move<char>& move) {
 bool PyramidBoard::is_win(const Player<char>& player) const {
     char s = player.get_symbol();
 
-    for (int i = 0; i < 3; ++i) {
-        if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||
-            (board[0][i] == s && board[1][i] == s && board[2][i] == s)) {
+    for (int j = 0; j < 3; ++j) {
+        if ((board[2][j] == s && board[2][j+1] == s && board[2][j+2] == s)) {
             return true;
         }
     }
 
-    return (board[0][0] == s && board[1][1] == s && board[2][2] == s) ||
-        (board[0][2] == s && board[1][1] == s && board[2][0] == s);
+    return (board[0][2] == s && board[1][2] == s && board[2][2] == s) ||
+        (board[0][2] == s && board[1][3] == s && board[2][4] == s) ||
+        (board[0][2] == s && board[1][1] == s && board[2][0] == s) ||
+        (board[1][1] == s && board[1][2] == s && board[1][3] == s);
 }
 
 bool PyramidBoard::is_draw(const Player<char>& player) const {
@@ -64,7 +65,7 @@ vector<Move<char>> PyramidBoard::get_valid_moves(char symbol) const {
 
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
-            if (board[i][j] == BLANK) {
+            if (board[i][j] == BLANK && j>=2-i && j<=2+i) {
                 moves.emplace_back(i, j, symbol);
             }
         }
@@ -143,23 +144,33 @@ PyramidConsoleUI::PyramidConsoleUI()
     : ConsoleUI<char>(3) {
 }
 void PyramidConsoleUI:: display_board_matrix(const vector<vector<char>>& matrix) const{
-            if (matrix.empty() || matrix[0].empty()) return;
+                if (matrix.empty() || matrix[0].empty()) return;
 
             int rows = static_cast<int>(matrix.size());
             int cols = static_cast<int>(matrix[0].size());
 
-            std::cout << "\n    ";
+            cout << "\n   ";
             for (int j = 0; j < cols; ++j)
-                std::cout << std::setw(1) << j;
-            std::cout << "\n   " << std::string((2) * cols, '-') << "\n";
+                cout << setw(cell_width + 1) << j<<" ";
+            cout << "\n             " << string((cell_width + 3) , '-') << "\n";
 
             for (int i = 0; i < rows; ++i) {
-                std::cout << std::setw(2) << i << " |";
-                for (int j = 0; j < cols; ++j)
-                    std::cout << std::setw(cell_width) << matrix[i][j] << " |";
-                std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
-            }
-            std::cout << std::endl;
+                cout << setw(2) << i <<" ";
+                cout << setw((cell_width+2)*(2-i) + 1)<<"|";
+
+                for (int j = 0 ; j < cols; ++j)
+                if(j >= 2-i && j <= 2+i){
+                    cout << setw(cell_width) << matrix[i][j] << " |";
+                }
+                if(i<rows-1){
+                cout <<"\n  "<<string((cell_width+2)*(2-(i+1)) + 1,' ')<< string((cell_width+2)*(2*(i+1)+1)+1, '-') << "\n";
+                }
+                else{
+                cout <<"\n  "<<string((cell_width+2)*(2-i) + 1,' ')<< string((cell_width+2)*(2*i+1)+1, '-')<<"\n";
+                }
+
+        }
+            cout << endl;
         }
 
 array<shared_ptr<Player<char>>, 2> PyramidConsoleUI::setup_players() {
@@ -187,12 +198,12 @@ array<shared_ptr<Player<char>>, 2> PyramidConsoleUI::setup_players() {
 optional<Move<char>> PyramidConsoleUI::get_human_move(const Player<char>& player) {
     int x, y;
     cout << "\n" << player.get_name() << " (" << player.get_symbol()
-        << "), enter x and y (0 to 2): ";
+        << "), enter x and y: ";
 
-    while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+    while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 4 || !(y>=2-x && y<=2+x) ){
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+        cout << "Invalid input. Please enter valid numbers: ";
     }
 
     return Move<char>(x, y, player.get_symbol());
