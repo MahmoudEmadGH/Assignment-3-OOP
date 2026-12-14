@@ -83,6 +83,7 @@ array<shared_ptr<Player<char>>, 2> InfinityConsoleUI::setup_players() {
         switch (type) {
         case 1:
         PlayerType::HUMAN;
+        return make_shared<Player<char>>(name, symbol, PlayerType::HUMAN);
         case 2:
         PlayerType::RANDOM;
         return make_shared<RandomPlayer<char>>(name, symbol);
