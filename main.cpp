@@ -6,6 +6,7 @@
 #include "FiveByFive_game.h"
 #include "diamond_game.h"
 #include "infinity_game.h"
+#include "Pyramid_game.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -49,7 +50,6 @@ void play_DiamondGame()
     auto ui = std::make_shared<DiamondUI>();
     auto board = std::make_shared<DiamondBoard>();
     auto players = ui->setup_players();
-
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
@@ -72,6 +72,15 @@ void play_FiveByFiveGame()
     game.run();
 }
 
+void play_PyramidGame(){
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();   
+}
+
 int main()
 {
     while (true)
@@ -86,6 +95,7 @@ int main()
              << "5. 4 x 4 Tic-Tac-Toe\n"
              << "6. Infinity Tic-Tac-Toe (3x3)\n"
              << "7. 5 x 5 Tic-Tac-Toe\n"
+             << "8. Pyramid Tic-Tac-Toe \n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -122,6 +132,9 @@ int main()
             break;
         case 7:
             play_FiveByFiveGame();
+            break;
+        case 8:
+            play_PyramidGame();
             break;
         default:
             cout << "Invalid choice. Try again.\n";
