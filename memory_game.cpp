@@ -85,11 +85,12 @@ array<shared_ptr<Player<char>>, 2> MemoryConsoleUI::setup_players() {
         switch (type) {
         case 1:
         PlayerType::HUMAN;
-        default:
         return make_shared<Player<char>>(name, symbol, PlayerType::HUMAN);
         case 2:
         PlayerType::RANDOM;
-         return make_shared<RandomPlayer<char>>(name, symbol);
+        return make_shared<RandomPlayer<char>>(name, symbol);
+        default:
+        return make_shared<Player<char>>(name, symbol, PlayerType::HUMAN);
         }
         };
 

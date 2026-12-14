@@ -72,7 +72,7 @@ int main()
                   << "3. Misere Tic-Tac-Toe (3X3)\n"
                   << "4. Diamond Tic-Tac-Toe (5X5)\n"
                   << "5. 4 x 4 Tic-Tac-Toe\n"
-                  << "6. Memory Tic-Tac-Toe (3x3)\n"
+                  << "6. Infinity Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
