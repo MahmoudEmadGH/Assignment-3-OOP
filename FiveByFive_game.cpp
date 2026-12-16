@@ -82,20 +82,6 @@ bool FivebyFiveBoard::is_win(const Player<char> &player) const
     }
     return (n_moves == 24 && (sumOfscore(sym_player1) > sumOfscore(sym_player2)));
 }
-bool FivebyFiveBoard::is_lose(const Player<char> &player) const
-{
-    char sym_player1 = player.get_symbol();
-    char sym_player2;
-    if (sym_player1 == 'X')
-    {
-        sym_player2 = 'O';
-    }
-    else
-    {
-        sym_player2 = 'X';
-    }
-    return (n_moves == 24 && (sumOfscore(sym_player1) < sumOfscore(sym_player2)));
-}
 
 bool FivebyFiveBoard::is_draw(const Player<char> &player) const
 {
@@ -157,9 +143,6 @@ int FiveByFiveMinimaxPlayer::minimax(Board<char> &sim_board, int depth, bool is_
     {
         if (sim_board.is_win(self_probe))
             return 100 - depth;
-
-        if (sim_board.is_lose(self_probe))
-            return -100 + depth;
 
         return 0;
     }
@@ -244,7 +227,7 @@ optional<Move<char>> FiveByFiveMinimaxPlayer::choose_move()
 //---------------FivebyFiveUI----------------
 
 FivebyFiveUI::FivebyFiveUI()
-    : ConsoleUI<char>(5)
+    : ConsoleUI<char>(3)
 {
 }
 
