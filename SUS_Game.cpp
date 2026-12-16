@@ -196,7 +196,7 @@ array<shared_ptr<Player<char>>,2> SUSconsoleUI::setup_players(){
 }
 optional<Move<char>>SUSconsoleUI::get_human_move(const Player<char>&player){
     if(board_view){
-    cout << "\n score ->S: "<<board_view->get_score('U') <<" | U: "<< board_view->get_score('S') <<'\n';
+    cout << "\n score ->S: "<<board_view->get_score('S') <<" | U: "<< board_view->get_score('U') <<'\n';
 
     }
     int x,y;
