@@ -17,7 +17,7 @@ public:
     bool update_board(const Move<char>& move) override;
     bool is_win(const Player<char>& player) const override;
     bool is_draw(const Player<char>& player) const override;
-    vector<vector<char>> get_display_matrix() const;
+    //vector<vector<char>> get_display_matrix() const;
     vector<Move<char>> get_valid_moves(char symbol) const override;
     bool undo_move(const Move<char>& move) override;
     unique_ptr<Board<char>> clone() const override;
@@ -43,6 +43,8 @@ public:
 class DiamondUI : public ConsoleUI<char> {
 public:
     DiamondUI();
+    void display_board_matrix(const vector<vector<char>>& matrix) const override;
+
 
     array<shared_ptr<Player<char>>, 2> setup_players() override;
     optional<Move<char>> get_human_move(const Player<char>& player) override;

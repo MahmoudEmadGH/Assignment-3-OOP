@@ -164,30 +164,30 @@ vector<Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-vector<vector<char>>DiamondBoard::get_display_matrix()const {
-    auto display = board;
-    for (int i = 0; i < 3; i++) {
-        for (int j = 2 - i; j >= 0; j--) {
-            display[i][j] = '-';
-        }
-    }
-    for (int i = 0; i < 3; i++) {
-        for (int j = 6; j >= 4 + i; j--) {
-            display[i][j] = '-';
-        }
-    }
-    for (int i = 4; i < 7; i++) {
-        for (int j = 0; j < i - 3; j++) {
-            display[i][j] = '-';
-        }
-    }
-    for (int i = 4; i < 7; i++) {
-        for (int j = 6; j > 9 - i; j--) {
-            display[i][j] = '-';
-        }
-    }
-    return display;
-}
+// vector<vector<char>>DiamondBoard::get_display_matrix()const {
+//     auto display = board;
+//     for (int i = 0; i < 3; i++) {
+//         for (int j = 2 - i; j >= 0; j--) {
+//             display[i][j] = '-';
+//         }
+//     }
+//     for (int i = 0; i < 3; i++) {
+//         for (int j = 6; j >= 4 + i; j--) {
+//             display[i][j] = '-';
+//         }
+//     }
+//     for (int i = 4; i < 7; i++) {
+//         for (int j = 0; j < i - 3; j++) {
+//             display[i][j] = '-';
+//         }
+//     }
+//     for (int i = 4; i < 7; i++) {
+//         for (int j = 6; j > 9 - i; j--) {
+//             display[i][j] = '-';
+//         }
+//     }
+//     return display;
+// }
 
 bool DiamondBoard::undo_move(const Move<char>& move) {
 
@@ -435,6 +435,39 @@ optional<Move<char>> DiamondAIPlayer::choose_move() {
 //-----------------------------diamond ui-----------------------
 DiamondUI::DiamondUI()
     : ConsoleUI<char>(3) {
+}
+
+
+void DiamondUI::display_board_matrix(const vector<vector<char>>& matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+ 
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+    int mid = rows / 2;
+    int step = cell_width + 2;   
+ 
+    cout << "\n  ";
+    for (int j = 0; j < cols; ++j)
+        cout << setw(step) << j;
+    cout << "\n";
+ 
+    for (int i = 0; i <= rows; ++i) {
+        int above = max(i - 1, 0);
+        int below = min(i, rows - 1);
+        int border_half = mid - min(abs(above - mid), abs(below - mid));
+ 
+        cout << string(3 + (mid - border_half) * step, ' ')
+             << string((2 * border_half + 1) * step + 1, '-') << "\n";
+ 
+        if (i == rows) break;
+        int half = mid - abs(i - mid);
+ 
+        cout << setw(2) << i << " " << string((mid - half) * step, ' ') << "|";
+        for (int j = mid - half; j <= mid + half; ++j)
+            cout << setw(cell_width) << matrix[i][j] << " |";
+        cout << "\n";
+    }
+    cout << endl;
 }
 
 array<shared_ptr<Player<char>>, 2> DiamondUI::setup_players() {
