@@ -21,7 +21,6 @@ public:
     bool update_board(const Move<char> &move) override;
     bool undo_move(const Move<char> &move) override;
     bool is_win(const Player<char> &player) const override;
-    bool is_lose(const Player<char> &player) const override;
     bool is_draw(const Player<char> &player) const override;
 
     unique_ptr<Board<char>> clone() const override;

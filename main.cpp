@@ -9,6 +9,7 @@
 #include "Pyramid_game.h"
 #include "SUS_Game.h"
 #include "Four-in-a-row.h"
+#include "Word.h"
 #include <iostream>
 
 void play_memoryGame()
@@ -74,27 +75,41 @@ void play_FiveByFiveGame()
     game.run();
 }
 
-void play_PyramidGame(){
+void play_PyramidGame()
+{
     auto ui = std::make_shared<PyramidConsoleUI>();
     auto board = std::make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
-    game.run();   
+    game.run();
 }
-void play_sus() {
+void play_sus()
+{
     auto ui = make_shared<SUSconsoleUI>();
     auto board = make_shared<SUSBoard>();
-    ui->attach_board(board);            // so the UI can print the scores
+    ui->attach_board(board); // so the UI can print the scores
     auto players = ui->setup_players();
 
     GameEngine<char> game(board, players, ui);
     game.run();
 }
 
-void play_four_in_a_row() {
+void play_four_in_a_row()
+{
     auto ui = make_shared<Four_in_a_row_UI>();
     auto board = make_shared<Four_in_a_row_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_WordGame()
+{
+    auto ui = make_shared<WordUI>();
+    ui->display_rules();
+    auto board = make_shared<WordBoard>();
     auto players = ui->setup_players();
 
     GameEngine<char> game(board, players, ui);
@@ -116,7 +131,8 @@ int main()
              << "7. 5 x 5 Tic-Tac-Toe\n"
              << "8. Pyramid Tic-Tac-Toe \n"
              << "9. SUS Game(3x3)\n"
-             <<"10. Four in a row Game"
+             << "10. Four in a row Game\n"
+             << "11. Word Game\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -162,7 +178,10 @@ int main()
             break;
         case 10:
             play_four_in_a_row();
-            break; 
+            break;
+        case 11:
+            play_WordGame();
+            break;
 
         default:
             cout << "Invalid choice. Try again.\n";
