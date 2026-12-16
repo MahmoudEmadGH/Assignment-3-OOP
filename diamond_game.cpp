@@ -3,7 +3,7 @@
 #include <iostream>
 #include <limits>
 
-// ==================== XOBoard ====================
+// ==================== diamondBoard ====================
 
 DiamondBoard::DiamondBoard()
     : Board<char>(7, 7, BLANK) {
@@ -164,30 +164,7 @@ vector<Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-// vector<vector<char>>DiamondBoard::get_display_matrix()const {
-//     auto display = board;
-//     for (int i = 0; i < 3; i++) {
-//         for (int j = 2 - i; j >= 0; j--) {
-//             display[i][j] = '-';
-//         }
-//     }
-//     for (int i = 0; i < 3; i++) {
-//         for (int j = 6; j >= 4 + i; j--) {
-//             display[i][j] = '-';
-//         }
-//     }
-//     for (int i = 4; i < 7; i++) {
-//         for (int j = 0; j < i - 3; j++) {
-//             display[i][j] = '-';
-//         }
-//     }
-//     for (int i = 4; i < 7; i++) {
-//         for (int j = 6; j > 9 - i; j--) {
-//             display[i][j] = '-';
-//         }
-//     }
-//     return display;
-// }
+
 
 bool DiamondBoard::undo_move(const Move<char>& move) {
 
@@ -233,7 +210,6 @@ int DiamondAIPlayer::evaluate_board(Board<char>& sim_board) const {
     char me = this->symbol;
     char opponent = opponent_symbol();
 
-    // Valid diamond position
     auto valid_cell = [](int x, int y) {
 
         if (x < 0 || x > 6 || y < 0 || y > 6)
@@ -252,7 +228,6 @@ int DiamondAIPlayer::evaluate_board(Board<char>& sim_board) const {
     int dx[] = { 0, 1, 1, 1 };
     int dy[] = { 1, 0, 1, -1 };
 
-    // Check all possible groups of 3 and 4 cells
     for (int len : {3, 4}) {
 
         for (int i = 0; i < 7; i++) {
@@ -338,7 +313,6 @@ int DiamondAIPlayer::minimax(
         PlayerType::AI
     );
 
-    // Check winning conditions
     if (sim_board.is_win(self_probe))
         return 100000 + depth;
 
@@ -348,7 +322,6 @@ int DiamondAIPlayer::minimax(
     if (sim_board.is_draw(self_probe))
         return 0;
 
-    // Stop searching when depth reaches zero
     if (depth == 0)
         return evaluate_board(sim_board);
 
